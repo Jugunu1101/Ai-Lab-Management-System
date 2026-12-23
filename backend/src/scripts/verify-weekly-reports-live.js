@@ -1,8 +1,14 @@
+require('dotenv').config();
 const axios = require('axios');
 const jwt = require('jsonwebtoken');
 
 const BASE_URL = 'http://localhost:3000/api';
-const JWT_SECRET = process.env.JWT_SECRET || '0087da057c761317f0eb87d3473d6aef3d4fbefbc0acc7b29f6cacaec29ab016';
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  console.error('Missing JWT_SECRET environment variable.');
+  process.exit(1);
+}
 
 async function runLiveVerification() {
   console.log('\n======================================================');

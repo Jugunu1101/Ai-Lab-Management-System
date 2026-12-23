@@ -221,6 +221,8 @@ Thumbs.db
 *.iws
 
 # ------------------------------------------------------------------------------
-# 14. DOCKER & CONTAINER GENERATED
+# 14. DOCKER, VERCEL & CONTAINER GENERATED
 # ------------------------------------------------------------------------------
 .dockerignore
+.vercel
+.vercel/

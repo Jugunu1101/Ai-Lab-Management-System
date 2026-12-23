@@ -1,5 +1,11 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
-const uri = 'mongodb+srv://project:ofjYMCq7kn7EFg4X@project.8lpp7ls.mongodb.net/';
+const uri = process.env.MONGODB_URI;
+
+if (!uri) {
+  console.error('Missing MONGODB_URI environment variable.');
+  process.exit(1);
+}
 
 async function inspectAtlas() {
   console.log('Connecting to Atlas...');
