@@ -1,6 +1,14 @@
 const axios = require("axios");
 
-const AI_SERVICE_URL = process.env.AI_SERVICE_URL || "http://localhost:8000";
+const getAiServiceBaseUrl = () => {
+  const rawUrl = process.env.AI_SERVICE_URL || "http://localhost:8000";
+  return rawUrl.endsWith("/") ? rawUrl : `${rawUrl}/`;
+};
+
+const buildAiServiceUrl = (endpointPath) => {
+  const normalizedPath = endpointPath.replace(/^\/+/, "");
+  return new URL(normalizedPath, getAiServiceBaseUrl()).toString();
+};
 
 const handleAxiosError = (error, defaultMsg = "AI service request failed") => {
   if (error.response) {
@@ -29,7 +37,7 @@ const analyzeSubmission = async ({
 }) => {
   try {
     const response = await axios.post(
-      `${AI_SERVICE_URL}/ai/analyze-submission`,
+      buildAiServiceUrl("/ai/analyze-submission"),
       { student, assignment, submission, testResults },
       { timeout: 15000 }
     );
@@ -49,7 +57,7 @@ const generateQuiz = async ({
 }) => {
   try {
     const response = await axios.post(
-      `${AI_SERVICE_URL}/ai/generate-quiz`,
+      buildAiServiceUrl("/ai/generate-quiz"),
       { student, topics, language, questionCount, difficulty, excludedQuestions },
       { timeout: 20000 }
     );
@@ -67,7 +75,7 @@ const generateLearningPath = async ({
 }) => {
   try {
     const response = await axios.post(
-      `${AI_SERVICE_URL}/ai/generate-learning-path`,
+      buildAiServiceUrl("/ai/generate-learning-path"),
       { studentId, language, mastery, weakTopics },
       { timeout: 15000 }
     );
@@ -82,7 +90,7 @@ const generateWeeklyReport = async (reportData) => {
     // Try /ai/generate-weekly-report first, fallback to /ai/generate-report if needed
     try {
       const response = await axios.post(
-        `${AI_SERVICE_URL}/ai/generate-weekly-report`,
+        buildAiServiceUrl("/ai/generate-weekly-report"),
         reportData,
         { timeout: 20000 }
       );
@@ -90,7 +98,7 @@ const generateWeeklyReport = async (reportData) => {
     } catch (routeErr) {
       if (routeErr.response?.status === 404) {
         const fallback = await axios.post(
-          `${AI_SERVICE_URL}/ai/generate-report`,
+          buildAiServiceUrl("/ai/generate-report"),
           reportData,
           { timeout: 20000 }
         );
@@ -106,7 +114,7 @@ const generateWeeklyReport = async (reportData) => {
 const agentDecide = async (decisionData) => {
   try {
     const response = await axios.post(
-      `${AI_SERVICE_URL}/ai/agent/decide`,
+      buildAiServiceUrl("/ai/agent/decide"),
       decisionData,
       { timeout: 15000 }
     );
@@ -119,7 +127,7 @@ const agentDecide = async (decisionData) => {
 const generateAssignment = async (assignmentData) => {
   try {
     const response = await axios.post(
-      `${AI_SERVICE_URL}/ai/generate-assignment`,
+      buildAiServiceUrl("/ai/generate-assignment"),
       assignmentData,
       { timeout: 20000 }
     );
